@@ -1,0 +1,4 @@
+target/
+crates/live/target/
+*.capture
+*.capture.gz

@@ -1,0 +1,9 @@
+[package]
+name = "depthbook"
+version = "0.1.0"
+edition = "2021"
+description = "Binance L2 order book: fixed-point, zero-allocation hot path, interchangeable level stores"
+license = "MIT"
+
+# Deliberately no dependencies: everything on the hot path is code I wrote and can explain.
+[dependencies]

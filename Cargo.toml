@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+# `live` needs network crates (WebSocket + TLS). It is kept out of the workspace so
+# the core library, tests and benchmarks build fully offline with zero dependencies.
+members = ["crates/depthbook", "crates/bench"]
+exclude = ["crates/live"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = false
+
+# `cargo test --release` uses this; keep overflow checks ON in tests so arithmetic
+# bugs panic instead of silently wrapping.
+[profile.test]
+overflow-checks = true

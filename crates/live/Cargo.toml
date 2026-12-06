@@ -1,0 +1,24 @@
+[package]
+name = "live"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Live Binance order book: connection handling, snapshot sync, gap recovery, self-audit, capture"
+
+# Standalone (excluded from the root workspace) so the core crate, tests and
+# benchmarks build offline with zero dependencies.
+[workspace]
+
+[dependencies]
+depthbook = { path = "../depthbook" }
+# WebSocket client. Pure-Rust TLS with bundled Mozilla roots: no OpenSSL needed.
+tungstenite = { version = "0.24", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
+# Blocking HTTPS for the REST snapshot and exchangeInfo.
+ureq = "2.10"
+# Pin the crypto provider explicitly (see `install_crypto_provider` in main.rs).
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1

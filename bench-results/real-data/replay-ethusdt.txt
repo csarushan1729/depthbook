@@ -1,0 +1,35 @@
+_Machine: 12th Gen Intel(R) Core(TM) i5-1235U, 12 logical CPUs, windows x86_64, pinned to CPU 2._
+
+### Replay of ETHUSDT capture with `ladder-64k+btree`
+
+- records: 5993 frames, 1 REST snapshots, 0 other events, 0 unparseable
+- sync: SyncStats { applied: 2995, stale: 2, gaps: 0, snapshots: 1, snapshots_too_old: 0, crossed: 0, buffer_overflow_drops: 0 }
+- audit vs Binance depth20: 2995 matched, 0 mismatched, 1 not comparable
+- final book: 4994 bids / 5085 asks, best Some(Level { price: 141205, qty: 163273 }) / Some(Level { price: 141206, qty: 376840 }), invariants Ok(())
+- parse+sync+apply per depth frame: mean 1497 ns, p50 1094, p99 6929, p99.9 12748, max 14133
+- window recentres (both sides, whole session): 0
+
+### Replay of ETHUSDT capture with `ladder-16k+btree`
+
+- records: 5993 frames, 1 REST snapshots, 0 other events, 0 unparseable
+- sync: SyncStats { applied: 2995, stale: 2, gaps: 0, snapshots: 1, snapshots_too_old: 0, crossed: 0, buffer_overflow_drops: 0 }
+- audit vs Binance depth20: 2995 matched, 0 mismatched, 1 not comparable
+- final book: 4994 bids / 5085 asks, best Some(Level { price: 141205, qty: 163273 }) / Some(Level { price: 141206, qty: 376840 }), invariants Ok(())
+- parse+sync+apply per depth frame: mean 1545 ns, p50 1121, p99 7287, p99.9 14554, max 16865
+- window recentres (both sides, whole session): 0
+
+### Replay of ETHUSDT capture with `soa-scan-gallop`
+
+- records: 5993 frames, 1 REST snapshots, 0 other events, 0 unparseable
+- sync: SyncStats { applied: 2995, stale: 2, gaps: 0, snapshots: 1, snapshots_too_old: 0, crossed: 0, buffer_overflow_drops: 0 }
+- audit vs Binance depth20: 2995 matched, 0 mismatched, 1 not comparable
+- final book: 4994 bids / 5085 asks, best Some(Level { price: 141205, qty: 163273 }) / Some(Level { price: 141206, qty: 376840 }), invariants Ok(())
+- parse+sync+apply per depth frame: mean 3017 ns, p50 1991, p99 17817, p99.9 41560, max 59269
+
+### Replay of ETHUSDT capture with `btree`
+
+- records: 5993 frames, 1 REST snapshots, 0 other events, 0 unparseable
+- sync: SyncStats { applied: 2995, stale: 2, gaps: 0, snapshots: 1, snapshots_too_old: 0, crossed: 0, buffer_overflow_drops: 0 }
+- audit vs Binance depth20: 2995 matched, 0 mismatched, 1 not comparable
+- final book: 4994 bids / 5085 asks, best Some(Level { price: 141205, qty: 163273 }) / Some(Level { price: 141206, qty: 376840 }), invariants Ok(())
+- parse+sync+apply per depth frame: mean 3371 ns, p50 2235, p99 17871, p99.9 34766, max 40058

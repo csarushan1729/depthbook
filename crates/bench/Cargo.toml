@@ -1,0 +1,13 @@
+[package]
+name = "bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+depthbook = { path = "../depthbook" }
+
+# `winapi_check` lets the Windows-only code in sys.rs be type-checked on Linux:
+#   RUSTFLAGS="--cfg winapi_check" cargo check -p bench
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(winapi_check)"] }
