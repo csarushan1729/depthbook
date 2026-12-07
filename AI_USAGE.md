@@ -18,21 +18,19 @@ Claude also helped me write explanatory comments in the code, to prepare a detai
 find mistakes in the files I wrote. The checking went both ways: it caught mistakes
 in my code, and I caught mistakes in its code.
 
-## What I did after the first versions
+## Where I didn't use it 
 
-The first versions were not up to the mark. They did not compile at first because of
-small mistakes that were not obvious, and they had bugs and wrong choices. I reworked
-them. I fixed the compile errors and the bugs, rewrote the parts that were weak, ran
-the tests and the benchmarks myself, and made the final decisions: the production
-store (`Ladder<16, BTreeStore>`), the window size, and which stores to keep only for
-comparison.
-
-The files at the core of the project, `lib.rs`, `sync.rs` and `store/ladder.rs`, are
-the ones I wrote the structure of and reworked the most. I also recorded the live
-BTCUSDT and ETHUSDT data, ran the live client, checked my book against Binance's own
-top-20 stream. The conclusions are written
-from those results.
-
+- **Design decisions.** The `LevelStore` trait, key normalisation (`key = !price`
+  for bids), the sans-IO sync design, and the plan to compare many stores before
+  choosing one were my decisions, made before any code was written.
+- **The core files.** `lib.rs` and `sync.rs` are the files I reworked most heavily
+  and can explain line by line. For `sync.rs` I checked every rule against
+  Binance's docs myself, which is where the three precisions in README §7 came from.
+- **Measurement and data.** I recorded the live BTCUSDT and ETHUSDT sessions, ran
+  the live client, and ran every benchmark (Windows 11 and Linux under WSL2).
+- **The final choice.** I chose the production store and the 64k window from the
+  results, and wrote the conclusions.
+  
 ## Where it went wrong, and how I fixed it
 
 1. **Recentre rebuilt the whole book.** The first version rebuilt the entire book on
